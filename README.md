@@ -1,6 +1,5 @@
 # block_detector
 
-[![License](https://img.shields.io/badge/License-MIT-blue.svg)](https://opensource.org/licenses/MIT)
 [![ROS 2](https://img.shields.io/badge/ROS%202-Humble-orange.svg)](https://docs.ros.org/en/humble/)
 [![OpenCV](https://img.shields.io/badge/OpenCV-python-brightgreen.svg)](https://opencv.org/)
 [![NumPy](https://img.shields.io/badge/NumPy-python-green.svg)](https://numpy.org/)
