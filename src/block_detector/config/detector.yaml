@@ -1,0 +1,42 @@
+# block_detector 参数（ros2 launch/run 时通过 parameters yaml 加载）
+# 调参顺序建议：white_v_min / white_s_max -> min_rect_fill -> min_area_px -> 尺寸范围
+block_detector:
+  ros__parameters:
+    # --- 话题 ---
+    color_topic: /camera/color/image_raw
+    depth_topic: /camera/depth/image_raw
+    camera_info_topic: /camera/color/camera_info
+    pose_topic: /block/pose
+    marker_topic: /block/marker
+    debug_topic: /block/debug_image
+
+    # --- 同步与输出 ---
+    sync_queue_size: 5
+    sync_slop: 0.05
+    publish_debug_image: true
+    log_every_n_frames: 15
+    marker_thickness_mm: 20.0
+    max_mask_ratio: 0.60
+
+    # --- 白色分割（HSV）---
+    # white_v_min: 实测这台相机曝光偏暗，白色盒子的 V 中位数只有 ~163，
+    # 设成 160 会有一半边缘像素被切掉、开运算后碎掉；140 更稳。
+    white_v_min: 140
+    white_s_max: 60
+    use_otsu: false
+    morph_kernel: 5
+    morph_iterations: 1
+
+    # --- 几何筛选 ---
+    min_area_px: 500
+    max_area_px: 200000
+    depth_min_mm: 250.0
+    depth_max_mm: 1200.0
+    min_depth_valid_ratio: 0.5
+    min_rect_fill: 0.85
+    aspect_min: 0.35
+    size_min_mm: 10.0
+    size_max_mm: 300.0
+    center_depth_radius: 5
+    corner_depth_radius: 3
+    corner_depth_shrink: 0.15
